@@ -2,6 +2,8 @@
   "name": "Babičky plavání",
   "short_name": "Plavání",
   "start_url": "./index.html",
+  "scope": "./",
+  "lang": "cs",
   "display": "standalone",
   "background_color": "#E3F3F6",
   "theme_color": "#0B4F63",

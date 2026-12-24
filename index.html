@@ -110,7 +110,8 @@
     height: 46px; padding: 0 16px; border-radius: 23px; border: 2px solid var(--swim);
     background: var(--water); color: var(--deep); font-size: 1.1rem; font-weight: 700;
   }
-  .sheet .act { display: block; width: 100%; height: 56px; border-radius: 16px; font-size: 1.25rem; font-weight: 700; margin-top: 8px; }
+  .backup { margin-top: 28px; }
+  .act { display: block; width: 100%; height: 56px; border-radius: 16px; font-size: 1.25rem; font-weight: 700; margin-top: 8px; }
   .act.primary { background: var(--swim); border: 2px solid var(--swim); color: #fff; }
   .act.plain { background: var(--paper); border: 2px solid var(--line); color: var(--ink); }
   .act.danger { background: var(--paper); border: 2px solid var(--danger); color: var(--danger); }
@@ -152,6 +153,12 @@
       <div id="chartBox"></div>
     </div>
     <div id="statsBox"></div>
+    <div class="backup">
+      <h2 class="sec">Záloha</h2>
+      <button class="act primary" id="backupSave" type="button">Uložit zálohu</button>
+      <button class="act plain" id="backupLoad" type="button">Obnovit ze zálohy</button>
+      <input id="backupFile" type="file" hidden>
+    </div>
   </section>
 </main>
 
@@ -185,21 +192,24 @@
 
   function has(k) { return Object.prototype.hasOwnProperty.call(state.days, k); }
 
-  function load() {
+  // Adds the days from a saved JSON string to state; returns how many, or -1 if it isn't our data.
+  function merge(raw) {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return;
       var p = JSON.parse(raw);
-      if (!p || typeof p !== "object") return;
-      var old = Number(p.meters) || 0;
-      var src = p.days || {};
-      for (var k in src) {
-        var v = src[k];
-        if (v === true) state.days[k] = old;
-        else if (typeof v === "number" && v >= 0) state.days[k] = v;
+      if (!p || typeof p !== "object" || !p.days || typeof p.days !== "object") return -1;
+      var old = Number(p.meters) || 0, n = 0;
+      for (var k in p.days) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+        var v = p.days[k];
+        if (v === true) v = old;
+        if (typeof v === "number" && v >= 0) { state.days[k] = v; n++; }
       }
-      state.last = Number(p.last) || old || 0;
-    } catch (e) {}
+      state.last = Number(p.last) || old || state.last;
+      return n;
+    } catch (e) { return -1; }
+  }
+  function load() {
+    try { merge(localStorage.getItem(KEY)); } catch (e) {}
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -439,6 +449,35 @@
     renderCal();
     if (!viewStats.hidden) { drawChart(); drawStats(); }
   }
+
+  document.getElementById("backupSave").addEventListener("click", function () {
+    var t = new Date();
+    var name = "plavani-zaloha-" + keyOf(t.getFullYear(), t.getMonth(), t.getDate()) + ".json";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" }));
+    a.download = name;
+    a.click();
+  });
+  var backupFile = document.getElementById("backupFile");
+  document.getElementById("backupLoad").addEventListener("click", function () { backupFile.click(); });
+  backupFile.addEventListener("change", function () {
+    var f = backupFile.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var n = merge(reader.result);
+      if (n >= 0) { save(); refresh(); }
+      alert(n >= 0 ? "Hotovo. Počet dnů načtených ze zálohy: " + n : "Tento soubor není záloha plavání.");
+    };
+    reader.onerror = function () { alert("Soubor se nepodařilo přečíst."); };
+    reader.readAsText(f);
+    backupFile.value = "";
+  });
+
+  // The app can stay open overnight; reload so the new day isn't locked as "future".
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && new Date().toDateString() !== now.toDateString()) location.reload();
+  });
 
   load();
   renderCal();
