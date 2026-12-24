@@ -30,12 +30,12 @@
     font-family: "Atkinson Hyperlegible", "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 20px; line-height: 1.35;
   }
-  main { max-width: 520px; margin: 0 auto; padding: 14px 14px 40px; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 18px 56px; }
   [hidden] { display: none !important; }
   button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
   .tabs button {
     height: 54px; border-radius: 16px; border: 2px solid var(--deep);
     background: var(--paper); color: var(--deep); font-size: 1.2rem; font-weight: 700;
@@ -49,7 +49,7 @@
   .summary .unit { font-size: 1.5rem; }
   .summary .dist { margin: 8px 0 0; font-size: 1.3rem; min-height: 1.4em; }
 
-  .nav { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 16px; }
   .nav h1 { font-size: 1.6rem; margin: 0; text-align: center; flex: 1; }
   .nav button {
     width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--swim);
@@ -57,21 +57,21 @@
   }
   .nav button:disabled { opacity: .3; cursor: default; }
 
-  .weekdays, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-  .weekdays span { text-align: center; font-size: .95rem; color: var(--muted); padding-bottom: 4px; }
+  .weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 5px; }
+  .weekdays span { text-align: center; font-size: 1.1rem; color: var(--muted); padding-bottom: 4px; }
   .day {
-    aspect-ratio: 1; min-height: 46px; border-radius: 14px; border: 2px solid var(--line);
-    background: var(--paper); color: var(--ink); font-size: 1.3rem; font-weight: 700;
+    aspect-ratio: 1 / 1.15; min-width: 0; border-radius: 12px; border: 2px solid var(--line);
+    background: var(--paper); color: var(--ink); font-size: 1.3rem; font-weight: 700; line-height: 1.15;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0;
   }
-  .day .sub { font-size: .8rem; font-weight: 400; line-height: 1; height: .85rem; margin-top: 2px; }
+  .day .sub { font-size: .95rem; font-weight: 400; line-height: 1; height: .95rem; }
   .day.swam { background: var(--swim); border-color: var(--swim); color: #fff; }
   .day.today { outline: 3px solid var(--ink); outline-offset: 2px; }
   .day.future { opacity: .35; cursor: default; }
   .blank { visibility: hidden; }
-  .hint { margin: 14px 4px 0; color: var(--muted); font-size: 1rem; }
+  .hint { margin: 20px 4px 0; color: var(--muted); font-size: 1.15rem; }
 
-  h2.sec { font-size: 1.5rem; margin: 4px 0 10px; }
+  h2.sec { font-size: 1.5rem; margin: 4px 0 14px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .seg button {
     height: 46px; border-radius: 12px; border: 2px solid var(--swim);
@@ -79,15 +79,15 @@
   }
   .seg button[aria-pressed="true"] { background: var(--swim); color: #fff; }
   .chart { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 12px 8px 6px; }
-  .chart .cap { margin: 0 8px 4px; color: var(--muted); font-size: 1rem; }
+  .chart .cap { margin: 0 8px 8px; color: var(--muted); font-size: 1.1rem; }
   .chart svg { display: block; width: 100%; height: auto; }
   .chart text { font-family: inherit; }
 
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-wrap: anywhere; gap: 10px; margin-top: 16px; }
   .stat { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; }
-  .stat .l { font-size: 1rem; color: var(--muted); margin: 0 0 2px; }
+  .stat .l { font-size: 1.1rem; line-height: 1.25; color: var(--muted); margin: 0 0 2px; }
   .stat .v { font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.15; }
-  .stat .s { font-size: .95rem; color: var(--muted); margin: 2px 0 0; }
+  .stat .s { font-size: 1.05rem; line-height: 1.25; color: var(--muted); margin: 2px 0 0; }
   .empty { margin: 16px 4px; color: var(--muted); }
 
   .sheet-back {
@@ -95,8 +95,8 @@
     display: flex; align-items: flex-end; justify-content: center; z-index: 10;
   }
   .sheet {
-    width: 100%; max-width: 520px; background: var(--paper); border-radius: 24px 24px 0 0;
-    padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+    width: 100%; max-width: 520px; max-height: 100%; overflow-y: auto; background: var(--paper); border-radius: 24px 24px 0 0;
+    padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .sheet h2 { font-size: 1.5rem; margin: 0 0 12px; }
   .sheet label { display: block; font-size: 1.1rem; margin-bottom: 8px; }
@@ -111,7 +111,12 @@
     height: 46px; padding: 0 16px; border-radius: 23px; border: 2px solid var(--swim);
     background: var(--water); color: var(--deep); font-size: 1.1rem; font-weight: 700;
   }
-  .backup { margin-top: 28px; }
+  .backup { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .backup h2 { width: 100%; margin: 0; font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .backup button {
+    min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); font-size: 1rem;
+  }
   .act { display: block; width: 100%; height: 56px; border-radius: 16px; font-size: 1.25rem; font-weight: 700; margin-top: 8px; }
   .act.primary { background: var(--swim); border: 2px solid var(--swim); color: #fff; }
   .act.plain { background: var(--paper); border: 2px solid var(--line); color: var(--ink); }
@@ -155,9 +160,9 @@
     </div>
     <div id="statsBox"></div>
     <div class="backup">
-      <h2 class="sec">Záloha</h2>
-      <button class="act primary" id="backupSave" type="button">Uložit zálohu</button>
-      <button class="act plain" id="backupLoad" type="button">Obnovit ze zálohy</button>
+      <h2>Záloha</h2>
+      <button id="backupSave" type="button">Uložit zálohu</button>
+      <button id="backupLoad" type="button">Obnovit ze zálohy</button>
       <input id="backupFile" type="file" hidden>
     </div>
   </section>
@@ -357,8 +362,8 @@
       var cur = (i === 5);
       if (h > 0) out += "<rect x=\"" + x + "\" y=\"" + (base - h) + "\" width=\"" + bw + "\" height=\"" + h + "\" rx=\"8\" fill=\"" + (cur ? "#0B4F63" : "#0B7A99") + "\"/>";
       var label = chartMode === "dist" ? (v > 0 ? dec(v / 1000) : "0") : String(v);
-      out += "<text x=\"" + (i * slot + slot / 2) + "\" y=\"" + (base - h - 8) + "\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"" + (v > 0 ? "#0B3C49" : "#4C6F79") + "\">" + label + "</text>";
-      out += "<text x=\"" + (i * slot + slot / 2) + "\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0B3C49\">" + SHORT[months[i].m] + "</text>";
+      out += "<text x=\"" + (i * slot + slot / 2) + "\" y=\"" + (base - h - 8) + "\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"" + (v > 0 ? "#0B3C49" : "#4C6F79") + "\">" + label + "</text>";
+      out += "<text x=\"" + (i * slot + slot / 2) + "\" y=\"212\" text-anchor=\"middle\" font-size=\"20\" fill=\"#0B3C49\">" + SHORT[months[i].m] + "</text>";
     }
     out += "</svg>";
     document.getElementById("chartBox").innerHTML = out;
