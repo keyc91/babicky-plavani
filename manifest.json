@@ -1,7 +1,10 @@
 {
   "name": "Babičky plavání",
   "short_name": "Plavání",
+  "description": "Kalendář babiččina plavání: kdy plavala a kolik metrů uplavala.",
+  "id": "/babicky-plavani/index.html",
   "start_url": "./index.html",
+  "orientation": "portrait",
   "scope": "./",
   "lang": "cs",
   "display": "standalone",
